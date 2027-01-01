@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cerita Kita — Ilham & Dinda ❤️</title>
+
+    <!-- Memuat Tailwind CSS untuk tata letak responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Memuat Google Fonts yang hangat dan romantis -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Konfigurasi Font Kustom Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        hand: ['Caveat', 'cursive'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Gradasi latar belakang pastel hangat */
+        body {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe5d9 50%, #fff9f5 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Lapisan hati mengambang di latar belakang */
+        .floating-hearts-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .bg-heart {
+            position: absolute;
+            bottom: -50px;
+            opacity: 0.4;
+            animation: floatUp linear infinite;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.85);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.5;
+            }
+            85% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        /* Animasi masuk halus */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .animate-card-enter {
+            animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .chapter-enter {
+            animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .chapter-hidden {
+            display: none;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.07);
+            }
+        }
+
+        .animate-gentle-pulse {
+            animation: gentlePulse 2.1s ease-in-out infinite;
+        }
+
+        /* Animasi hati berjalan pada garis jarak */
+        @keyframes travelHeart {
+            0% {
+                left: 0%;
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            15% {
+                opacity: 1;
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                left: 100%;
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+
+        .distance-heart {
+            position: absolute;
+            top: 50%;
+            animation: travelHeart 2.8s ease-in-out infinite;
+        }
+
+        /* Konfeti / hati jatuh saat perayaan */
+        .confetti-piece {
+            position: fixed;
+            top: -40px;
+            pointer-events: none;
+            z-index: 60;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) translateX(var(--drift, 0px));
+                opacity: 0;
+            }
+        }
+
+        /* Kartu kaca lembut */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 20px 50px rgba(251, 111, 146, 0.14), 0 8px 20px rgba(255, 143, 171, 0.08);
+        }
+
+        /* Gelembung chat WhatsApp */
+        .chat-bubble-in {
+            background: #ffffff;
+            border: 1px solid #f3e8ee;
+            border-radius: 16px 16px 16px 4px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .chat-bubble-out {
+            background: linear-gradient(135deg, #dcf8c6 0%, #c8f2b0 100%);
+            border: 1px solid #b8e69d;
+            color: #1f2937;
+            border-radius: 16px 16px 4px 16px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Bingkai Polaroid permanen */
+        .polaroid-card {
+            background: #ffffff;
+            padding: 10px 10px 14px 10px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(251, 111, 146, 0.15), 0 2px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+        }
+
+        .polaroid-card:hover {
+            transform: rotate(0deg) scale(1.03);
+            box-shadow: 0 16px 32px rgba(251, 111, 146, 0.22);
+            z-index: 10;
+        }
+
+        /* Transisi tombol "Tidak" */
+        #btn-no {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-3 sm:p-6 text-slate-700 font-sans selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Dekorasi Hati Mengambang -->
+    <div id="floating-hearts" class="floating-hearts-container" aria-hidden="true"></div>
+
+    <!-- Kontainer Utama -->
+    <main class="relative z-10 w-full max-w-2xl mx-auto my-4">
+
+        <!-- WADAH STORYTELLING (Bab 1 - Bab 4) -->
+        <section id="story-container" class="glass-card rounded-3xl p-5 sm:p-8 animate-card-enter relative overflow-hidden">
+
+            <!-- Header Progres Bab -->
+            <div id="progress-header" class="mb-6">
+                <div class="flex items-center justify-between text-xs font-semibold text-rose-400 mb-2">
+                    <span id="chapter-label">Bab 1 dari 4 • Awal Mula</span>
+                    <span id="chapter-percent">25%</span>
+                </div>
+                <div class="w-full h-1.5 bg-pink-100 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-orange-200 via-pink-400 to-rose-500 rounded-full transition-all duration-500" style="width: 25%;"></div>
+                </div>
+                <div class="flex justify-center gap-2.5 mt-3" aria-label="Navigasi Bab">
+                    <button type="button" data-go="0" class="story-dot w-2.5 h-2.5 rounded-full bg-rose-500 transition-all cursor-pointer" title="Bab 1: Awal Mula"></button>
+                    <button type="button" data-go="1" class="story-dot w-2.5 h-2.5 rounded-full bg-pink-200 transition-all cursor-pointer" title="Bab 2: Obrolan Kita"></button>
+                    <button type="button" data-go="2" class="story-dot w-2.5 h-2.5 rounded-full bg-pink-200 transition-all cursor-pointer" title="Bab 3: Polaroid, Video & Jarak"></button>
+                    <button type="button" data-go="3" class="story-dot w-2.5 h-2.5 rounded-full bg-pink-200 transition-all cursor-pointer" title="Bab 4: Pertanyaan Utama"></button>
+                </div>
+            </div>
+
+            <!-- ==================== BAB 1: AWAL MULA ==================== -->
+            <div id="chapter-0" class="text-center py-2">
+                <div class="inline-flex items-center gap-2 bg-gradient-to-r from-pink-100 to-orange-100 text-rose-600 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-5 border border-pink-200/70 shadow-sm">
+                    <span>📅</span>
+                    <span>3 November 2026 • Kepanitiaan Musyawarah</span>
+                </div>
+
+                <div class="flex justify-center mb-4">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-pink-100 via-orange-50 to-rose-200 rounded-full flex items-center justify-center shadow-inner animate-gentle-pulse">
+                        <span class="text-3xl sm:text-4xl">📸</span>
+                    </div>
+                </div>
+
+                <h1 class="font-hand text-4xl sm:text-5xl font-bold text-rose-500 mb-2 leading-tight">
+                    Awal dari Segalanya
+                </h1>
+
+                <p class="font-serif italic text-rose-400 text-sm mb-5">
+                    "Dari satu rapat sederhana dan kebaikan kecil yang tak terlupakan."
+                </p>
+
+                <div class="space-y-3.5 text-slate-600 text-sm sm:text-base leading-relaxed max-w-lg mx-auto bg-white/70 border border-pink-100 rounded-2xl p-5 shadow-sm">
+                    <p>
+                        Semuanya bermula pada <strong class="text-rose-500">3 November 2026</strong>, saat pertemuan kepanitiaan musyawarah berlangsung. Di tengah suasana rapat, <strong class="text-slate-700">Dinda (Manajemen)</strong> dengan ramah menawari HP-nya untuk dipakai mendokumentasikan rapat kepada <strong class="text-slate-700">Ilham (Elektro)</strong>.
+                    </p>
+                    <p>
+                        Sikap kecil yang tulus itu justru menjadi awal dari banyak cerita, tawa, dan obrolan yang pelan-pelan membuat hari terasa lebih hangat.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ==================== BAB 2: OBROLAN KITA ==================== -->
+            <div id="chapter-1" class="chapter-hidden">
+                <div class="text-center mb-4">
+                    <div class="inline-flex items-center gap-2 bg-pink-50 text-rose-500 text-xs font-semibold px-3.5 py-1 rounded-full mb-2 border border-pink-200/60">
+                        <span>💬</span>
+                        <span>Chat Pertama Kita • Sel, 3 Nov 2026</span>
+                    </div>
+                    <h2 class="font-hand text-3xl sm:text-4xl font-bold text-rose-500">
+                        Berawal dari Edit Video...
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500">
+                        Ilham (Elektro) &amp; Dinda (Manajemen)
+                    </p>
+                </div>
+
+                <!-- Mockup WhatsApp -->
+                <div class="rounded-2xl overflow-hidden border border-pink-200/80 shadow-md bg-[#efeae2]">
+                    <div class="bg-gradient-to-r from-rose-400 to-pink-400 text-white px-4 py-2.5 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-white/30 flex items-center justify-center font-bold text-sm">
+                            I
+                        </div>
+                        <div class="flex-1 text-left">
+                            <p class="text-sm font-bold leading-tight">Ilham (Elektro)</p>
+                            <p class="text-[11px] text-pink-50 opacity-90">Online • Sel, 3 Nov 2026</p>
+                        </div>
+                        <span class="text-base opacity-90">📹</span>
+                    </div>
+
+                    <div class="p-3.5 sm:p-4 space-y-2.5 text-left text-xs sm:text-sm max-h-[340px] overflow-y-auto" style="background-image: radial-gradient(#e4dcd1 1px, transparent 1px); background-size: 16px 16px;">
+                        <div class="flex justify-center mb-2">
+                            <span class="bg-white/90 text-slate-500 text-[10px] font-semibold px-3 py-1 rounded-full shadow-sm">
+                                Sel, 3 Nov 2026
+                            </span>
+                        </div>
+
+                        <div class="flex flex-col items-start max-w-[82%]">
+                            <div class="chat-bubble-in px-3 py-1.5 text-slate-700">
+                                <p>Jadi gimana</p>
+                                <span class="block text-right text-[9px] text-slate-400 mt-0.5">20.36</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-end ml-auto max-w-[82%]">
+                            <div class="chat-bubble-out px-3 py-1.5">
+                                <p>apanya?</p>
+                                <span class="block text-right text-[9px] text-emerald-700/70 mt-0.5">20.36 ✓✓</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-start max-w-[82%]">
+                            <div class="chat-bubble-in px-3 py-1.5 text-slate-700 space-y-0.5">
+                                <p>videonya</p>
+                                <p>jadi aku yang edit atau kmu?</p>
+                                <span class="block text-right text-[9px] text-slate-400 mt-0.5">20.36</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-start max-w-[82%]">
+                            <div class="chat-bubble-in px-3 py-1.5 text-slate-700">
+                                <p class="font-semibold text-rose-500">Sv Ilham</p>
+                                <span class="block text-right text-[9px] text-slate-400 mt-0.5">20.37</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-end ml-auto max-w-[82%]">
+                            <div class="chat-bubble-out px-3 py-1.5">
+                                <p>terserah sih</p>
+                                <span class="block text-right text-[9px] text-emerald-700/70 mt-0.5">20.37 ✓✓</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-start max-w-[82%]">
+                            <div class="chat-bubble-in px-3 py-1.5 text-slate-700">
+                                <p>lahh</p>
+                                <span class="block text-right text-[9px] text-slate-400 mt-0.5">20.37</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-end ml-auto max-w-[82%]">
+                            <div class="chat-bubble-out px-3 py-1.5 space-y-0.5">
+                                <p>okee</p>
+                                <p>gimana enaknya😭😭</p>
+                                <p>prodi apa km</p>
+                                <span class="block text-right text-[9px] text-emerald-700/70 mt-0.5">20.37 ✓✓</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-start max-w-[82%]">
+                            <div class="chat-bubble-in px-3 py-1.5 text-slate-700 space-y-0.5">
+                                <p>hmmm</p>
+                                <p>elektro</p>
+                                <p>kmu?</p>
+                                <span class="block text-right text-[9px] text-slate-400 mt-0.5">20.38</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-end ml-auto max-w-[82%]">
+                            <div class="chat-bubble-out px-3 py-1.5">
+                                <p>aku manajemen</p>
+                                <span class="block text-right text-[9px] text-emerald-700/70 mt-0.5">20.39 ✓✓</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-end ml-auto max-w-[82%]">
+                            <div class="chat-bubble-out px-3 py-1.5">
+                                <p>km edit frame nya, aku videonya gitu aja ta?</p>
+                                <span class="block text-right text-[9px] text-emerald-700/70 mt-0.5">20.40 ✓✓</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-start max-w-[82%]">
+                            <div class="chat-bubble-in px-3 py-2 text-center bg-amber-50/90 border-amber-200/70">
+                                <span class="text-2xl block">😴</span>
+                                <span class="text-[11px] italic text-amber-700">[Stiker kuning lucu mengantuk/tidur]</span>
+                                <span class="block text-right text-[9px] text-slate-400 mt-0.5">20.40</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-start max-w-[82%]">
+                            <div class="chat-bubble-in px-3 py-1.5 text-slate-700">
+                                <p>Bolehh sihh</p>
+                                <span class="block text-right text-[9px] text-slate-400 mt-0.5">20.41</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-center text-xs sm:text-sm text-slate-600 mt-3.5 leading-relaxed">
+                    Dari obrolan bagi tugas edit frame &amp; video, semuanya perlahan berubah menjadi cerita paling hangat.
+                </p>
+            </div>
+
+            <!-- ==================== BAB 3: POLAROID, VIDEO TIKTOK & JARAK KITA ==================== -->
+            <div id="chapter-2" class="chapter-hidden text-center space-y-5">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-orange-50 text-rose-500 text-xs font-semibold px-3.5 py-1 rounded-full mb-2 border border-rose-200/60">
+                        <span>⏳</span>
+                        <span>Kenangan, Waktu &amp; Jarak Kita</span>
+                    </div>
+                    <h2 class="font-hand text-3xl sm:text-4xl font-bold text-rose-500">
+                        Momen yang Kita Simpan
+                    </h2>
+                </div>
+
+                <!-- 1. TIME COUNTER REAL-TIME -->
+                <div class="bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50 border border-rose-200/80 rounded-2xl p-4 shadow-inner">
+                    <p class="text-[11px] uppercase tracking-widest text-rose-400 font-bold mb-2.5">
+                        Sudah berjalan sejak 3 November 2026
+                    </p>
+                    <div class="grid grid-cols-4 gap-2 sm:gap-3">
+                        <div class="bg-white/90 rounded-xl p-2.5 shadow-sm border border-pink-100">
+                            <span id="tc-days" class="block font-serif text-2xl sm:text-3xl font-semibold text-rose-500">0</span>
+                            <span class="text-[10px] sm:text-xs text-slate-500 font-medium">Hari</span>
+                        </div>
+                        <div class="bg-white/90 rounded-xl p-2.5 shadow-sm border border-pink-100">
+                            <span id="tc-hours" class="block font-serif text-2xl sm:text-3xl font-semibold text-rose-500">00</span>
+                            <span class="text-[10px] sm:text-xs text-slate-500 font-medium">Jam</span>
+                        </div>
+                        <div class="bg-white/90 rounded-xl p-2.5 shadow-sm border border-pink-100">
+                            <span id="tc-minutes" class="block font-serif text-2xl sm:text-3xl font-semibold text-rose-500">00</span>
+                            <span class="text-[10px] sm:text-xs text-slate-500 font-medium">Menit</span>
+                        </div>
+                        <div class="bg-white/90 rounded-xl p-2.5 shadow-sm border border-pink-100">
+                            <span id="tc-seconds" class="block font-serif text-2xl sm:text-3xl font-semibold text-rose-500">00</span>
+                            <span class="text-[10px] sm:text-xs text-slate-500 font-medium">Detik</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. GALERI POLAROID PERMANEN (3 BINGKAI) -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-3 px-1">
+                    <!-- Polaroid 1 (.jpeg) -->
+                    <div class="polaroid-card flex flex-col justify-between" style="transform: rotate(-2.5deg);">
+                        <div class="relative w-full aspect-square bg-pink-50 rounded-sm overflow-hidden border border-pink-100 flex items-center justify-center">
+                            <img src="foto1.jpeg"
+                                 alt="Awal & Kepanitiaan"
+                                 class="w-full h-full object-cover"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/400x400/ffe5ec/fb6f92?text=foto1.jpeg';">
+                        </div>
+                        <p class="font-hand text-lg text-slate-700 leading-tight mt-2.5">Awal &amp; Kepanitiaan</p>
+                    </div>
+
+                    <!-- Polaroid 2 (.jpg) -->
+                    <div class="polaroid-card flex flex-col justify-between" style="transform: rotate(2deg);">
+                        <div class="relative w-full aspect-square bg-orange-50 rounded-sm overflow-hidden border border-orange-100 flex items-center justify-center">
+                            <img src="foto2.jpg"
+                                 alt="Picapica Photostrip"
+                                 class="w-full h-full object-cover"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/400x400/ffe5d9/f48c06?text=foto2.jpg';">
+                        </div>
+                        <p class="font-hand text-lg text-slate-700 leading-tight mt-2.5">Picapica Photostrip</p>
+                    </div>
+
+                    <!-- Polaroid 3 (.png) -->
+                    <div class="polaroid-card flex flex-col justify-between" style="transform: rotate(-1.5deg);">
+                        <div class="relative w-full aspect-square bg-rose-50 rounded-sm overflow-hidden border border-rose-100 flex items-center justify-center">
+                            <img src="foto3.png"
+                                 alt="Kolase Momen Kita"
+                                 class="w-full h-full object-cover"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/400x400/ffd6e0/c9184a?text=foto3.png';">
+                        </div>
+                        <p class="font-hand text-lg text-slate-700 leading-tight mt-2.5">Kolase Momen Kita</p>
+                    </div>
+                </div>
+
+                <!-- 3. VIDEO VIRAL TIKTOK / VIDEO LOKAL -->
+                <div class="bg-white/85 border border-pink-100 rounded-2xl p-4 shadow-sm text-left">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-widest text-rose-400 font-bold">
+                                🎵 Cuplikan Video Kenangan
+                            </p>
+                            <p class="font-hand text-xl text-slate-700 leading-tight">
+                                Tren Romantis untuk Dinda
+                            </p>
+                        </div>
+                        <span class="text-[11px] bg-pink-50 text-rose-500 font-semibold px-2.5 py-1 rounded-full border border-pink-200/60">
+                            video.mp4
+                        </span>
+                    </div>
+
+                    <!-- Player Video Lokal (video.mp4) + Fallback -->
+                    <div id="local-video-box" class="relative w-full max-w-[260px] sm:max-w-[280px] mx-auto aspect-[9/16] rounded-2xl overflow-hidden bg-slate-900 border border-pink-200/70 shadow-md">
+                        <video id="memory-video"
+                               src="video.mp4"
+                               controls
+                               playsinline
+                               preload="metadata"
+                               class="w-full h-full object-cover">
+                            Browser Anda tidak mendukung pemutaran video HTML5.
+                        </video>
+                        <div id="video-fallback"
+                             class="hidden absolute inset-0 bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50 flex flex-col items-center justify-center p-4 text-center">
+                            <span class="text-3xl mb-1.5">🎶</span>
+                            <p class="text-xs sm:text-sm font-semibold text-rose-600">
+                                Letakkan file <code class="bg-white px-1.5 py-0.5 rounded border border-pink-200">video.mp4</code> di folder yang sama dengan <code class="bg-white px-1.5 py-0.5 rounded border border-pink-200">index.html</code>
+                            </p>
+                            <p class="text-[11px] text-slate-500 mt-1">
+                                Video akan otomatis muncul dan siap diputar di sini.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. KARTU JARAK KITA -->
+                <div class="bg-white/80 border border-pink-100 rounded-2xl p-4 sm:p-5 shadow-sm">
+                    <p class="text-[11px] uppercase tracking-widest text-rose-400 font-bold mb-3">
+                        📍 Jarak Kita Saat Ini
+                    </p>
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="text-center w-[32%]">
+                            <div class="w-10 h-10 mx-auto rounded-full bg-pink-100 border border-pink-200 flex items-center justify-center text-lg mb-1.5">
+                                👩🏻
+                            </div>
+                            <p class="text-xs font-bold text-slate-700 leading-tight">Dinda</p>
+                            <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 leading-tight">Jetis,<br>Kab. Mojokerto</p>
+                        </div>
+
+                        <div class="flex-1 flex flex-col items-center justify-center px-1">
+                            <span class="text-[11px] font-bold text-rose-500 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full mb-2">
+                                ±40–45 km
+                            </span>
+                            <div class="relative w-full h-0 border-t-2 border-dashed border-rose-300">
+                                <span class="distance-heart text-sm">💗</span>
+                            </div>
+                            <span class="text-[10px] text-slate-400 mt-2 italic">Jauh di peta, dekat di hati</span>
+                        </div>
+
+                        <div class="text-center w-[32%]">
+                            <div class="w-10 h-10 mx-auto rounded-full bg-orange-100 border border-orange-200 flex items-center justify-center text-lg mb-1.5">
+                                👦🏻
+                            </div>
+                            <p class="text-xs font-bold text-slate-700 leading-tight">Ilham</p>
+                            <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 leading-tight">Bareng,<br>Kab. Jombang</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== BAB 4: PERTANYAAN UTAMA ==================== -->
+            <div id="chapter-3" class="chapter-hidden text-center py-2">
+                <div class="inline-flex items-center gap-2 bg-gradient-to-r from-pink-100 to-orange-100 text-rose-600 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-5 border border-pink-200/70 shadow-sm">
+                    <span>📅</span>
+                    <span id="current-date">Memuat tanggal...</span>
+                </div>
+
+                <div class="flex justify-center mb-3">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-pink-100 to-rose-200 rounded-full flex items-center justify-center shadow-inner animate-gentle-pulse">
+                        <span class="text-3xl sm:text-4xl">💌</span>
+                    </div>
+                </div>
+
+                <h2 class="font-hand text-4xl sm:text-5xl font-bold text-rose-500 mb-3 leading-tight">
+                    Dan Hari Ini...
+                </h2>
+
+                <div class="space-y-3 text-slate-600 text-sm sm:text-base leading-relaxed mb-6 max-w-md mx-auto">
+                    <p>
+                        Dinda, dari momen kamu dengan ramah menawari HP-mu waktu rapat musyawarah tanggal <strong class="text-slate-700">3 November 2026</strong>, sampai semua tawa dan obrolan kita hari ini—Ilham sadar kalau perasaan ini sudah tumbuh lebih dari sekadar teman.
+                    </p>
+                    <p>
+                        Walaupun terpisah jarak antara <strong class="text-slate-700">Bareng</strong> dan <strong class="text-slate-700">Jetis</strong>, kamu selalu jadi alasan paling sederhana kenapa hari terasa menyenangkan.
+                    </p>
+                    <p class="font-serif italic text-rose-500 font-medium pt-1">
+                        Dinda, aku sayang sama kamu.
+                    </p>
+                </div>
+
+                <div class="flex items-center justify-center gap-3 mb-5 opacity-70">
+                    <span class="h-px w-12 bg-gradient-to-r from-transparent to-rose-300"></span>
+                    <span class="text-rose-400 text-sm">♥</span>
+                    <span class="h-px w-12 bg-gradient-to-l from-transparent to-rose-300"></span>
+                </div>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-slate-800 mb-6">
+                    Dinda, mau nggak jadi pacarku?
+                </h3>
+
+                <div id="button-area" class="flex flex-col sm:flex-row items-center justify-center gap-4 min-h-[64px] relative">
+                    <button id="btn-yes"
+                            type="button"
+                            class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 text-white font-bold rounded-full shadow-lg shadow-rose-300/50 hover:shadow-rose-400/60 transform hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 text-base sm:text-lg z-20">
+                        <span>Mau ❤️</span>
+                    </button>
+
+                    <button id="btn-no"
+                            type="button"
+                            class="w-full sm:w-auto px-8 py-3.5 bg-white hover:bg-slate-50 text-slate-500 font-semibold rounded-full border-2 border-slate-200 shadow-sm cursor-pointer text-base sm:text-lg z-10 select-none">
+                        Tidak
+                    </button>
+                </div>
+
+                <p id="tease-message" class="text-xs sm:text-sm text-rose-400 mt-4 min-h-[20px] font-medium transition-opacity duration-300 opacity-0">
+                    Hehe, coba pikir lagi dong 🥺
+                </p>
+            </div>
+
+            <!-- Navigasi Tombol Kembali / Lanjut -->
+            <div class="flex items-center justify-between gap-3 mt-6 pt-4 border-t border-pink-100">
+                <button id="btn-prev"
+                        type="button"
+                        class="px-5 py-2.5 bg-white hover:bg-pink-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-600 font-semibold rounded-full border border-pink-200/80 transition-all duration-200 active:scale-95 text-sm shadow-sm cursor-pointer">
+                    ← Kembali
+                </button>
+                <button id="btn-next"
+                        type="button"
+                        class="px-6 py-2.5 bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 text-white font-semibold rounded-full shadow-md shadow-rose-200/60 transition-all duration-200 active:scale-95 text-sm cursor-pointer">
+                    Lanjut →
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== LAYAR PERAYAAN ==================== -->
+        <section id="celebration-card" class="glass-card rounded-3xl p-6 sm:p-10 text-center hidden relative overflow-hidden">
+            <div class="flex justify-center mb-4">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-br from-rose-200 via-pink-100 to-orange-100 rounded-full flex items-center justify-center shadow-md animate-gentle-pulse">
+                    <span class="text-4xl sm:text-5xl">🥰</span>
+                </div>
+            </div>
+
+            <h1 class="font-hand text-5xl sm:text-6xl font-bold text-rose-500 mb-3">
+                Yeay! Resmi!
+            </h1>
+
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 px-2 max-w-md mx-auto">
+                Terima kasih sudah menerima perasaanku, Dinda! Kamu baru saja membuat hari Ilham menjadi hari yang paling bahagia.
+            </p>
+
+            <div class="bg-gradient-to-r from-rose-50 via-pink-50 to-orange-50 border border-rose-200/80 rounded-2xl p-5 mb-6 shadow-inner">
+                <p class="text-xs uppercase tracking-widest text-rose-400 font-bold mb-1">
+                    💕 Ilham &amp; Dinda 💕
+                </p>
+                <p class="font-serif text-lg sm:text-xl font-semibold text-slate-800">
+                    Resmi jadian sejak
+                </p>
+                <p id="official-date" class="font-hand text-3xl sm:text-4xl font-bold text-rose-500 mt-1">
+                    Memuat tanggal...
+                </p>
+            </div>
+
+            <p class="font-serif italic text-slate-500 text-sm mb-6">
+                "Semoga cerita kita selalu hangat, saling menguatkan, dan terus bertumbuh bersama dari hari ini sampai selamanya."
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button id="btn-more-love"
+                        type="button"
+                        class="w-full sm:w-auto px-6 py-2.5 bg-gradient-to-r from-pink-100 to-rose-100 hover:from-pink-200 hover:to-rose-200 text-rose-600 font-semibold rounded-full border border-rose-200/60 transition-all duration-200 active:scale-95 text-sm shadow-sm cursor-pointer">
+                    Kirim Lebih Banyak Hati 💖
+                </button>
+                <button id="btn-restart"
+                        type="button"
+                        class="w-full sm:w-auto px-6 py-2.5 bg-white hover:bg-pink-50 text-slate-600 font-semibold rounded-full border border-pink-200/80 transition-all duration-200 active:scale-95 text-sm shadow-sm cursor-pointer">
+                    ↺ Ulangi Cerita
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /**
+         * Memformat tanggal hari ini ke bahasa Indonesia
+         */
+        function getFormattedIndonesianDate() {
+            const today = new Date();
+            return new Intl.DateTimeFormat('id-ID', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            }).format(today);
+        }
+
+        function setDates() {
+            const formatted = getFormattedIndonesianDate();
+            const currentEl = document.getElementById('current-date');
+            const officialEl = document.getElementById('official-date');
+            if (currentEl) currentEl.textContent = formatted;
+            if (officialEl) officialEl.textContent = formatted;
+        }
+
+        /**
+         * Menghitung selisih waktu sejak 3 November 2026 pukul 20:36 WIB
+         */
+        const metTimestamp = new Date('2026-11-03T20:36:00+07:00').getTime();
+
+        function updateTimeCounter() {
+            const diff = Math.max(0, Date.now() - metTimestamp);
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            const dEl = document.getElementById('tc-days');
+            const hEl = document.getElementById('tc-hours');
+            const mEl = document.getElementById('tc-minutes');
+            const sEl = document.getElementById('tc-seconds');
+
+            if (dEl) dEl.textContent = days;
+            if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+            if (mEl) mEl.textContent = String(minutes).padStart(2, '0');
+            if (sEl) sEl.textContent = String(seconds).padStart(2, '0');
+        }
+
+        /**
+         * Navigasi Bab 1 - Bab 4
+         */
+        let currentChapter = 0;
+        const totalChapters = 4;
+        const chapterMeta = [
+            { label: 'Bab 1 dari 4 • Awal Mula', percent: '25%' },
+            { label: 'Bab 2 dari 4 • Obrolan Kita', percent: '50%' },
+            { label: 'Bab 3 dari 4 • Polaroid, Video & Jarak', percent: '75%' },
+            { label: 'Bab 4 dari 4 • Pertanyaan Utama', percent: '100%' }
+        ];
+
+        function showChapter(index) {
+            currentChapter = Math.max(0, Math.min(totalChapters - 1, index));
+
+            for (let i = 0; i < totalChapters; i++) {
+                const el = document.getElementById(`chapter-${i}`);
+                if (!el) continue;
+                if (i === currentChapter) {
+                    el.classList.remove('chapter-hidden', 'chapter-enter');
+                    void el.offsetWidth;
+                    el.classList.add('chapter-enter');
+                } else {
+                    el.classList.add('chapter-hidden');
+                    el.classList.remove('chapter-enter');
+                }
+            }
+
+            const meta = chapterMeta[currentChapter];
+            const labelEl = document.getElementById('chapter-label');
+            const percentEl = document.getElementById('chapter-percent');
+            const barEl = document.getElementById('progress-bar');
+
+            if (labelEl) labelEl.textContent = meta.label;
+            if (percentEl) percentEl.textContent = meta.percent;
+            if (barEl) barEl.style.width = meta.percent;
+
+            document.querySelectorAll('.story-dot').forEach((dot, idx) => {
+                if (idx === currentChapter) {
+                    dot.classList.remove('bg-pink-200');
+                    dot.classList.add('bg-rose-500', 'scale-125');
+                } else {
+                    dot.classList.remove('bg-rose-500', 'scale-125');
+                    dot.classList.add('bg-pink-200');
+                }
+            });
+
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+            if (btnPrev) btnPrev.disabled = currentChapter === 0;
+            if (btnNext) {
+                btnNext.textContent = currentChapter === totalChapters - 1 ? 'Siap Menjawab ❤️' : 'Lanjut →';
+            }
+        }
+
+        /**
+         * Hati mengambang & konfeti perayaan
+         */
+        function createFloatingHearts() {
+            const container = document.getElementById('floating-hearts');
+            if (!container) return;
+
+            const symbols = ['💗', '💖', '💕', '🌸', '✨'];
+            for (let i = 0; i < 16; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'bg-heart';
+                heart.textContent = symbols[i % symbols.length];
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.fontSize = `${14 + Math.random() * 16}px`;
+                heart.style.animationDuration = `${8 + Math.random() * 8}s`;
+                heart.style.animationDelay = `${Math.random() * 6}s`;
+                container.appendChild(heart);
+            }
+        }
+
+        function spawnConfettiBurst(amount = 45) {
+            const symbols = ['❤️', '💖', '💕', '✨', '🌸', '🥰'];
+            for (let i = 0; i < amount; i++) {
+                const piece = document.createElement('span');
+                piece.className = 'confetti-piece';
+                piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                piece.style.left = `${Math.random() * 100}vw`;
+                piece.style.fontSize = `${16 + Math.random() * 18}px`;
+                piece.style.animationDuration = `${2.2 + Math.random() * 2.2}s`;
+                piece.style.animationDelay = `${Math.random() * 0.35}s`;
+                piece.style.setProperty('--drift', `${(Math.random() - 0.5) * 220}px`);
+                document.body.appendChild(piece);
+
+                setTimeout(() => piece.remove(), 4800);
+            }
+        }
+
+        /**
+         * Interaksi tombol navigasi, tombol "Tidak" menghindar, dan perayaan
+         */
+        function setupInteractions() {
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+            const btnYes = document.getElementById('btn-yes');
+            const btnNo = document.getElementById('btn-no');
+            const buttonArea = document.getElementById('button-area');
+            const teaseMessage = document.getElementById('tease-message');
+            const storyContainer = document.getElementById('story-container');
+            const celebrationCard = document.getElementById('celebration-card');
+            const btnMoreLove = document.getElementById('btn-more-love');
+            const btnRestart = document.getElementById('btn-restart');
+
+            if (btnPrev) {
+                btnPrev.addEventListener('click', () => showChapter(currentChapter - 1));
+            }
+
+            if (btnNext) {
+                btnNext.addEventListener('click', () => {
+                    if (currentChapter < totalChapters - 1) {
+                        showChapter(currentChapter + 1);
+                    } else if (btnYes) {
+                        btnYes.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                });
+            }
+
+            document.querySelectorAll('.story-dot').forEach((dot) => {
+                dot.addEventListener('click', () => {
+                    const target = Number(dot.getAttribute('data-go'));
+                    if (!Number.isNaN(target)) showChapter(target);
+                });
+            });
+
+            const teasePhrases = [
+                'Hehe, coba pikir lagi dong 🥺',
+                'Tombolnya malu-malu, pencet yang Mau aja yuk! 💕',
+                'Eits, nggak kena! Coba lagi ya 😘',
+                'Jarak Bareng–Jetis aja dilewatin, masa tombolnya nolak? ✨'
+            ];
+            let teaseIdx = 0;
+
+            function dodgeNo(e) {
+                if (!btnNo || !buttonArea) return;
+                if (e && e.type === 'touchstart') e.preventDefault();
+
+                buttonArea.style.minHeight = '130px';
+                const areaRect = buttonArea.getBoundingClientRect();
+                const btnRect = btnNo.getBoundingClientRect();
+
+                const maxMoveX = Math.max(24, (areaRect.width - btnRect.width) * 0.45);
+                const maxMoveY = Math.max(20, (130 - btnRect.height) * 0.45);
+
+                const dx = (Math.random() - 0.5) * 2 * maxMoveX;
+                const dy = (Math.random() - 0.5) * 2 * maxMoveY;
+
+                btnNo.style.transform = `translate(${dx.toFixed(0)}px, ${dy.toFixed(0)}px)`;
+
+                if (teaseMessage) {
+                    teaseMessage.textContent = teasePhrases[teaseIdx % teasePhrases.length];
+                    teaseMessage.classList.remove('opacity-0');
+                    teaseMessage.classList.add('opacity-100');
+                    teaseIdx++;
+                }
+            }
+
+            if (btnNo) {
+                btnNo.addEventListener('mouseenter', dodgeNo);
+                btnNo.addEventListener('touchstart', dodgeNo, { passive: false });
+                btnNo.addEventListener('click', dodgeNo);
+            }
+
+            if (btnYes && storyContainer && celebrationCard) {
+                btnYes.addEventListener('click', () => {
+                    storyContainer.classList.add('hidden');
+                    celebrationCard.classList.remove('hidden');
+                    celebrationCard.classList.remove('chapter-enter');
+                    void celebrationCard.offsetWidth;
+                    celebrationCard.classList.add('chapter-enter');
+                    spawnConfettiBurst(55);
+                });
+            }
+
+            if (btnMoreLove) {
+                btnMoreLove.addEventListener('click', () => spawnConfettiBurst(35));
+            }
+
+            if (btnRestart && storyContainer && celebrationCard) {
+                btnRestart.addEventListener('click', () => {
+                    celebrationCard.classList.add('hidden');
+                    celebrationCard.classList.remove('chapter-enter');
+                    storyContainer.classList.remove('hidden');
+                    if (btnNo) btnNo.style.transform = '';
+                    if (buttonArea) buttonArea.style.minHeight = '';
+                    if (teaseMessage) {
+                        teaseMessage.classList.remove('opacity-100');
+                        teaseMessage.classList.add('opacity-0');
+                    }
+                    showChapter(0);
+                });
+            }
+        }
+
+        /**
+         * Penanganan video lokal (video.mp4) & link TikTok viral
+         */
+        function setupMedia() {
+            const memoryVideo = document.getElementById('memory-video');
+            const videoFallback = document.getElementById('video-fallback');
+            if (memoryVideo && videoFallback) {
+                memoryVideo.addEventListener('error', () => {
+                    memoryVideo.classList.add('hidden');
+                    videoFallback.classList.remove('hidden');
+                });
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setDates();
+            updateTimeCounter();
+            setInterval(updateTimeCounter, 1000);
+            showChapter(0);
+            createFloatingHearts();
+            setupInteractions();
+            setupMedia();
+        });
+    </script>
+</body>
+</html>
